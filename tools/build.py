@@ -20,7 +20,7 @@ FONTS_URL = (
     "https://fonts.googleapis.com/css2?"
     "family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
 )
-ASSET_VERSION = "1"
+ASSET_VERSION = "2"
 
 # ---------------------------------------------------------------- inline
 
@@ -294,11 +294,14 @@ def footer() -> str:
       </div>
       <p class="site-footer__copy">© 2026 Pockle</p>
     </div>
+    <span class="site-footer__end" aria-hidden="true"></span>
   </footer>"""
 
 
 def page(*, title, description, body_class, kakera, main, script, current) -> str:
-    js = f'\n  <script src="/assets/toc.js?v={ASSET_VERSION}" defer></script>' if script else ""
+    js = f'\n  <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>'
+    if script:
+        js += f'\n  <script src="/assets/toc.js?v={ASSET_VERSION}" defer></script>'
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -318,6 +321,7 @@ def page(*, title, description, body_class, kakera, main, script, current) -> st
   {header(current)}
 {main}
   {footer()}
+  <div class="edge-fill" aria-hidden="true"></div>
 </body>
 </html>
 """
