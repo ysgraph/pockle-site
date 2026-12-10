@@ -20,7 +20,7 @@ FONTS_URL = (
     "https://fonts.googleapis.com/css2?"
     "family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
 )
-ASSET_VERSION = "2"
+ASSET_VERSION = "3"
 
 # ---------------------------------------------------------------- inline
 
@@ -321,7 +321,6 @@ def page(*, title, description, body_class, kakera, main, script, current) -> st
   {header(current)}
 {main}
   {footer()}
-  <div class="edge-fill" aria-hidden="true"></div>
 </body>
 </html>
 """

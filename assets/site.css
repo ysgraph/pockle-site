@@ -48,7 +48,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--bg), var(--bg));
   color: var(--ink);
   font-family: var(--font);
   font-weight: 400;
@@ -1146,22 +1147,11 @@ img {
   }
 }
 
-/* ---------------------------------------------------------------- edge fill */
+/* ---------------------------------------------------------------- bottom edge */
 
-/* フッターまでスクロールしたときだけ、画面の下端に紺の帯を固定で出す。
-   iPhoneのSafariは画面下の帯を「端に固定された要素の色」で塗るので、フッターの色が下までつながる。 */
-.edge-fill {
-  display: none;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 15;
-  height: 2px;
-  background: var(--ink);
-  pointer-events: none;
-}
-
-.is-at-footer .edge-fill {
-  display: block;
+/* iPhoneのSafariは、ページの下端より下（ツールバーの裏）をページの背景色で塗る。
+   フッターまで来たときだけ背景色を紺にして、フッターの色が下までつながって見えるようにする。
+   見た目の薄い青は background-image で塗っているので、ページ自体の色は変わらない。 */
+html.is-at-footer body {
+  background-color: var(--ink);
 }
