@@ -1,6 +1,5 @@
-// ヘッダーのぼかし、本文の節のふわっと表示、フッターの下端の色
+// ヘッダーのぼかし、本文の節のふわっと表示、フッターまで来たときの背景色
 (function () {
-  var root = document.body;
   var header = document.querySelector(".site-header");
 
   // スクロールしたらヘッダーに半透明の背景とぼかしを入れる
@@ -39,12 +38,12 @@
     });
   }
 
-  // フッターの下端が近づいたら、画面の下端を紺にする
+  // フッターの下端が近づいたら、ページの背景色を紺にする（Safariがツールバーの裏をこの色で塗る）
   var end = document.querySelector(".site-footer__end");
   if (end) {
     new IntersectionObserver(
       function (entries) {
-        root.classList.toggle("is-at-footer", entries[0].isIntersecting);
+        document.documentElement.classList.toggle("is-at-footer", entries[0].isIntersecting);
       },
       { rootMargin: "0px 0px 160px 0px" }
     ).observe(end);
